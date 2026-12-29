@@ -1,6 +1,6 @@
 # Andrea's ReLove
 
-A story-friendly GTA VI mod: Andrea takes Lucia's place, dressed for each scene. Version 1.1.1, made from Mandy's ReLove 1.4.1.
+A story-friendly GTA VI mod: Andrea takes Lucia's place, dressed for each scene. Version 1.2.0, made from Mandy's ReLove 1.4.1.
 
 What it does. It has been played in the game by one person, for a few hours, not through the whole story:
 
@@ -32,6 +32,7 @@ In VISE's menu (F4 or Insert), Extensions & Custom Menus, the page **Andrea's RL
 - **Swap Names**: Andrea and Lucia change names in the game's texts. On at first.
 - **Andrea's Letter on the Map**: her letter in place of Lucia's L. On at first.
 - **Training Shows**: the relief of the game's muscles on Andrea, at the current level of Lucia's training. Off: no relief is added; outfits keep what the game gives them. On at first (`fitness` in the settings).
+- **Affection**: the heart (hug, kiss) between Jason and Andrea, as with Lucia: the game's condition on Lucia's model answers yes for her. Tried in the game by one person. On at first (`affection` in the settings).
 - **Feminine Walks**: the game's generic feminine walks; off, she moves as Lucia. On at first.
 
 It uses no key of its own. Everything else is in `andrea-relove.ini`, written beside the mod on the first run and explained there.
@@ -62,6 +63,7 @@ The names and the pictures are the game's, so they are close to what she wears, 
 
 ## Changes
 
+- 1.2.0: the switch Affection, for the heart between Jason and Andrea.
 - 1.1.1: the level follows Lucia's training statistics, not only what the game puts on her.
 - 1.1.0: Training Shows is back, for Andrea.
 - 1.0.1: Andrea has no make-up or eyeliner of her own any more. Taken off or changed, hers no longer comes back.

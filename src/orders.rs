@@ -12,6 +12,8 @@
 //! 1.3.5: two switches on the same page, for the settings `names` and `map_letter` (`Switch`).
 //!
 //! 1.4.0: two more, for the feminine walks (`anim`) and the game's exercise on her (`fitness`).
+//!
+//! 1.2.0: one more, the couple's gestures (`asked`, the switch `affection`).
 
 use std::time::SystemTime;
 
@@ -31,6 +33,7 @@ pub enum Switch {
     MapLetter,
     AnimOwn,
     Fitness,
+    Affection,
 }
 
 impl Asked {
@@ -107,6 +110,7 @@ fn parse(text: &str) -> Option<Asked> {
         Some("map_letter") => Some(Switch::MapLetter),
         Some("anim_own") => Some(Switch::AnimOwn),
         Some("fitness") => Some(Switch::Fitness),
+        Some("affection") => Some(Switch::Affection),
         _ => None,
     };
     Some(Asked { hair: item == Some("reset_hair"), outfit: item == Some("reset_outfit"), switch: switch.zip(on) })
@@ -156,12 +160,12 @@ mod tests {
         assert!(script.contains("\"names\"") && script.contains("\"map_letter\""));
     }
 
-    /// The page has six items, one switch for all the walks among them. A press of one that Mandy's
+    /// The page has seven items, one switch for all the walks among them. A press of one that Mandy's
     /// ReLove has or had asks for nothing.
     #[test]
-    fn the_page_has_six_items() {
+    fn the_page_has_seven_items() {
         let file = "{\n  \"seq\": 9,\n  \"menu_id\": \"andreas_relove\",\n  \"item_id\": \"ID\",\n  \"type\": \"toggle\",\n  \"value\": true\n}\n";
-        for (id, which) in [("anim_own", Switch::AnimOwn), ("fitness", Switch::Fitness)] {
+        for (id, which) in [("anim_own", Switch::AnimOwn), ("fitness", Switch::Fitness), ("affection", Switch::Affection)] {
             assert_eq!(parse(&file.replace("ID", id)), Some(Asked { switch: Some((which, true)), ..NONE }), "{id}");
             assert_eq!(parse(&file.replace("ID", id).replace("true", "false")), Some(Asked { switch: Some((which, false)), ..NONE }));
         }
@@ -169,7 +173,7 @@ mod tests {
             assert_eq!(parse(&file.replace("ID", id)), Some(NONE), "{id}");
         }
         let script = include_str!("../menu/andreas-relove-reset.luau");
-        let items = ["reset_hair", "reset_outfit", "names", "map_letter", "fitness", "anim_own"];
+        let items = ["reset_hair", "reset_outfit", "names", "map_letter", "fitness", "affection", "anim_own"];
         let places: Vec<usize> = items.iter().map(|id| script.find(&format!("\"{id}\",\n")).unwrap_or_else(|| script.find(&format!("\"{id}\",\r\n")).unwrap())).collect();
         assert!(places.is_sorted());
         assert_eq!(script.matches("page:add_").count(), items.len());

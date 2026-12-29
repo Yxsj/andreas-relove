@@ -5,7 +5,7 @@
 -- menu writes, and does it once. The two resets only work while the mod is on and Lucia is Andrea.
 -- Nothing is drawn: the page is VISE's own.
 --
--- The switches are for the settings `names`, `map_letter`, `fitness` and `anim_own` of andrea-relove.ini. VISE's
+-- The switches are for the settings `names`, `map_letter`, `fitness`, `affection` and `anim_own` of andrea-relove.ini. VISE's
 -- menu takes a switch's state only the first time it sees it, and keeps its own from then on: so they
 -- are put in once the mod says how the settings are, and never written again.
 
@@ -29,7 +29,7 @@ bridge:sync(true)
 local BOARD = 0x414E44520000
 local MARK = 0x52444E41
 
--- The switches, as the mod has them (4: it says so, 1: names, 2: the letter, 8: her training shows).
+-- The switches, as the mod has them (4: it says so, 1: names, 2: the letter, 8: her training shows, 16: affection).
 local switches = false
 -- The walks' (64: the mod says so, 1: on).
 local anim_switch = false
@@ -62,6 +62,12 @@ local function put_switches()
             "Training Shows",
             "On: the relief of the game's muscles shows on Andrea, at the current level of Lucia's training. Off: no relief is added; outfits keep what the game gives them.",
             bit32.btest(on, 8)
+        )
+        page:add_toggle(
+            "affection",
+            "Affection",
+            "On: the heart (hug, kiss) between Jason and Andrea, as with Lucia. Off: the game's own.",
+            bit32.btest(on, 16)
         )
     end
     local anim = buffer.readu32(said, 20)

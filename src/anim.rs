@@ -448,7 +448,7 @@ pub fn stand_ins(lead: usize, all: &[u64]) {
     }
 }
 
-fn stood_in(ped: u64) -> bool {
+pub(crate) fn stood_in(ped: u64) -> bool {
     STAND_INS.iter().any(|m| m.load(Relaxed) == ped)
 }
 

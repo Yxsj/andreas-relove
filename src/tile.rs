@@ -31,7 +31,7 @@ const ASK_SITE: usize = 0x22b_fd73;
 const MANNEQUIN: u32 = 0xeac5_4d48;
 
 /// The page: "ANDR", 2, two fields of 1.3.3's picture (0), and how the page's switches are: 4, with 1
-/// when `names` is on, 2 when `map_letter` is and 8 when `fitness` is (0: not said yet). At +20: 64, with 1 to
+/// when `names` is on, 2 when `map_letter` is, 8 when `fitness` is and 16 when `affection` is (0: not said yet). At +20: 64, with 1 to
 /// 16 for the switches of the animations (`anim::step`), 32 for the gestures (never set)
 /// and 128 for the special walks; at +24 the walk chosen (0: auto), at +28 the one in use (0: none yet).
 const PAGE: usize = 0x414e_4452_0000;
@@ -82,11 +82,11 @@ fn board() {
 }
 
 /// How the two switches of the mod's page are to be shown (`settings::resets`).
-pub fn switches(names: bool, map_letter: bool, fitness: bool) {
+pub fn switches(names: bool, map_letter: bool, fitness: bool, affection: bool) {
     let board = BOARD.load(Relaxed);
     if board != 0 {
         // SAFETY: our page, never freed.
-        unsafe { (*((board + 16) as *const AtomicU32)).store(4 | u32::from(names) | u32::from(map_letter) << 1 | u32::from(fitness) << 3, Relaxed) };
+        unsafe { (*((board + 16) as *const AtomicU32)).store(4 | u32::from(names) | u32::from(map_letter) << 1 | u32::from(fitness) << 3 | u32::from(affection) << 4, Relaxed) };
     }
 }
 
@@ -122,12 +122,15 @@ mod tests {
         board();
         let read = || [0, 4, 8, 12, 16].map(|i| mem::u32(PAGE + i));
         assert_eq!(read(), [Some(MARK), Some(2), Some(0), Some(0), Some(0)]);
-        switches(false, true, false);
+        switches(false, true, false, false);
         assert_eq!(read(), [Some(MARK), Some(2), Some(0), Some(0), Some(6)]);
+        // Affection is bit 16.
+        switches(false, false, false, true);
+        assert_eq!(read()[4], Some(20));
         // Her training is bit 8.
-        switches(true, false, true);
+        switches(true, false, true, false);
         assert_eq!(read()[4], Some(13));
-        switches(false, true, false);
+        switches(false, true, false, false);
         anim_board(64 | 1 | 32, 0, 3);
         assert_eq!([20, 24, 28].map(|i| mem::u32(PAGE + i)), [Some(97), Some(0), Some(3)]);
         assert_eq!(read()[4], Some(6));

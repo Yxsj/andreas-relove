@@ -14,6 +14,7 @@
 
 
 mod anim;
+mod asked;
 mod event;
 mod exports;
 mod fitness;
@@ -60,7 +61,7 @@ use windows_sys::Win32::Foundation::{GetLastError, ERROR_ALREADY_EXISTS};
 use windows_sys::Win32::System::Threading::{CreateMutexW, CreateThread, GetCurrentProcess, GetCurrentProcessId};
 
 
-const VERSION: &str = "alpha 2.0, Andrea's ReLove 1.1.1, based on Mandy's ReLove 1.4.1; her training shows; the game's feminine walks; the game's dirt and make-up kept where the game has them; reset hair and outfit; Andrea's seven hairstyles; her picture in the races; no make-up of her own";
+const VERSION: &str = "alpha 2.0, Andrea's ReLove 1.2.0, based on Mandy's ReLove 1.4.1; her training shows; the game's feminine walks; the game's dirt and make-up kept where the game has them; reset hair and outfit; Andrea's seven hairstyles; her picture in the races; no make-up of her own";
 
 /// The game this is for: game_scarlett_master.exe of the Xbox version 1.0.2.1, by its PE header.
 const GAME_MACHINE: u16 = 0x8664;
@@ -138,6 +139,7 @@ unsafe extern "C" fn vise_tick(_user: *mut c_void, _seconds: f64) {
     called::frame(true);
     // Reads Lucia's exercise stats; must run on the game's script thread.
     fitness::frame();
+    asked::frame();
 }
 
 #[no_mangle]
@@ -291,6 +293,7 @@ unsafe extern "system" fn worker(_: *mut c_void) -> u32 {
                 Ok(()) => {
                     // Installed before a save is loaded; if their checks fail, the mod goes on without them.
                     fitness::install(game);
+                    asked::install(game);
                     anim::start(game)
                 }
                 Err(e) => log(&format!("the hooks were NOT placed, the mod stays off: {e}")),
@@ -313,6 +316,7 @@ unsafe extern "system" fn worker(_: *mut c_void) -> u32 {
             settings::resets();
             anim::step();
             fitness::step();
+            asked::step();
             std::thread::sleep(Duration::from_millis(100));
         }
     }

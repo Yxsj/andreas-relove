@@ -1,6 +1,6 @@
 [package]
 name = "andrea-relove"
-version = "1.1.1"
+version = "1.2.0"
 edition = "2021"
 description = "Andrea's ReLove: Andrea takes Lucia's place, based on Mandy's ReLove (standalone DLL)"
 license = "GPL-3.0-or-later"
